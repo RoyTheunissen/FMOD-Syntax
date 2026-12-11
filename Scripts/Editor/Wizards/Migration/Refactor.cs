@@ -3,12 +3,19 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace RoyTheunissen.AudioSyntax
 {
     /// <summary>
     /// Base class for one of several refactors that are part of a migration that the Migration Wizard can perform.
     /// For example renaming the namespaces from FMOD-Syntax to Audio-Syntax.
     /// </summary>
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public abstract class Refactor
     {
         private static readonly string[] AudioSyntaxBasePaths =

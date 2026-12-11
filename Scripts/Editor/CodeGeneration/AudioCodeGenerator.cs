@@ -9,11 +9,18 @@ using UnityEngine;
 using FMODUnity;
 #endif // FMOD_AUDIO_SYNTAX
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace RoyTheunissen.AudioSyntax
 {
     /// <summary>
     /// Generates code for audio events & parameters.
     /// </summary>
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static partial class AudioCodeGenerator
     {
         private const string GenerateCodeMenuPath = "Generate Audio Code";

@@ -7,11 +7,18 @@ using UnityEngine.Serialization;
 using UnityEditor;
 #endif // UNITY_EDITOR
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace RoyTheunissen.AudioSyntax
 {
     /// <summary>
     /// Scriptable object that holds all the settings for the Audio Syntax system.
     /// </summary>
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public sealed class AudioSyntaxSettings : ScriptableObject
     {
         public enum SyntaxFormats

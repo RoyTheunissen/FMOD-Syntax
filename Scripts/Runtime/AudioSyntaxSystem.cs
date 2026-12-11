@@ -5,11 +5,18 @@ using System.Collections.Generic;
 using UnityEditor;
 #endif // UNITY_EDITOR
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace RoyTheunissen.AudioSyntax
 {
     /// <summary>
     /// Class to use to expose information, help manage playback instances, that sort of thing.
     /// </summary>
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static partial class AudioSyntaxSystem
     {
         private static readonly List<IAudioPlayback> activeEventPlaybacks = new List<IAudioPlayback>();

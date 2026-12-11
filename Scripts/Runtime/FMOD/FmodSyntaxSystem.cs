@@ -1,8 +1,11 @@
 #if FMOD_AUDIO_SYNTAX
-
 using System;
 using System.Collections.Generic;
 using RoyTheunissen.AudioSyntax.Callbacks;
+
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace RoyTheunissen.AudioSyntax
 {
@@ -14,6 +17,9 @@ namespace RoyTheunissen.AudioSyntax
     /// Also, not that while Unity Syntax is vague and may not relate to audio, FMOD Syntax is clearly about audio.
     /// So there are other cases where we use FMOD directly but Unity Audio instead of just Unity.
     /// </summary>
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public sealed class FmodSyntaxSystem
     {
         private static readonly List<FmodAudioPlayback> activeEventPlaybacks = new();

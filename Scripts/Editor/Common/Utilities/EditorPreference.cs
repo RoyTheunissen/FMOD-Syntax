@@ -5,6 +5,10 @@ using Object = UnityEngine.Object;
 using System;
 #endif // UNITY_EDITOR
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace RoyTheunissen.AudioSyntax
 {
     /// <summary>
@@ -20,6 +24,9 @@ namespace RoyTheunissen.AudioSyntax
     /// You can also draw the default editor field associated with it like so:
     /// skipIntro.DrawGUILayout();
     /// </summary>
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public abstract class EditorPreference
     {
 #if !UNITY_EDITOR

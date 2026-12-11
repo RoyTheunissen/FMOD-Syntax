@@ -5,11 +5,18 @@ using System.Linq;
 using System.Reflection;
 using UnityEngine;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace RoyTheunissen.AudioSyntax
 {
     /// <summary>
     /// Inspector reference to FMOD snapshot config. Can be used to specify via the inspector which snapshot to play.
     /// </summary>
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     [Serializable]
     public class SnapshotReference
     {

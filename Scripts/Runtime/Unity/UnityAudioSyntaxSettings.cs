@@ -7,12 +7,19 @@ using UnityEngine.Audio;
 using UnityEditor;
 #endif // UNITY_EDITOR
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace RoyTheunissen.AudioSyntax
 {
     /// <summary>
     /// Scriptable object that holds all the settings for the Unity Audio Syntax system.
     /// </summary>
-    public sealed class UnityAudioSyntaxSettings : ScriptableObject 
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
+    public sealed class UnityAudioSyntaxSettings : ScriptableObject
     {
         private static readonly string SettingsFilename = nameof(UnityAudioSyntaxSettings);
         public static readonly string SettingsFilenameIncludingExtension = SettingsFilename + ".asset";

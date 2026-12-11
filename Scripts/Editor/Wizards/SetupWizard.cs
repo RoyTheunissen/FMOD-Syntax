@@ -10,12 +10,19 @@ using UnityEditor.Build;
 using UnityEditorInternal;
 using UnityEngine.Audio;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace RoyTheunissen.AudioSyntax
 {
     /// <summary>
     /// Window to show to users when they haven't set up the FMOD Syntax system yet to let them conveniently
     /// initialize it with appropriate settings.
     /// </summary>
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public class SetupWizard : WizardBase
     {
         private const int Priority = 1;

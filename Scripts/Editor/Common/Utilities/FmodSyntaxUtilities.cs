@@ -2,11 +2,18 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace RoyTheunissen.AudioSyntax
 {
     /// <summary>
     /// Useful utility methods for the FMOD Syntax.
     /// </summary>
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     public static class FmodSyntaxUtilities
     {
         private static readonly Dictionary<string, string> replacements = new Dictionary<string, string>()

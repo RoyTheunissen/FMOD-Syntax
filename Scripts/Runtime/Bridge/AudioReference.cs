@@ -4,11 +4,18 @@ using System.Linq;
 using System.Reflection;
 using UnityEngine;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace RoyTheunissen.AudioSyntax
 {
     /// <summary>
     /// Inspector reference to FMOD audio config. Can be used to get a simple parameterless audio config.
     /// </summary>
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     [Serializable]
     public class AudioReference : IAudioConfig
     {
